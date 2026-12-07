@@ -1,0 +1,31 @@
+name: Bug
+description: Ceva nu merge cum ar trebui
+title: "[Bug] "
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: ce
+    attributes:
+      label: Ce s-a întâmplat
+    validations:
+      required: true
+  - type: textarea
+    id: pasi
+    attributes:
+      label: Pași de reproducere
+      value: |
+        1. 
+        2. 
+    validations:
+      required: true
+  - type: textarea
+    id: asteptat
+    attributes:
+      label: Ce te așteptai să se întâmple
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Output / eroare
+      render: shell

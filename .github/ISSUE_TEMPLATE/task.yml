@@ -1,0 +1,56 @@
+name: Task
+description: O bucată de lucru pentru un membru al echipei
+title: "[Task] "
+labels: ["type:feature"]
+body:
+  - type: dropdown
+    id: zona
+    attributes:
+      label: Zona
+      options:
+        - A – Sesiune & REPL
+        - B – Model & agent
+        - C – Fișiere & sandbox
+        - D – Execuție, aprobare, CI
+        - Comun / integrare
+    validations:
+      required: true
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Etapa
+      options:
+        - M0 – Schelet
+        - M1 – MVP end-to-end
+        - M2 – Siguranță și aprobare
+        - M3 – Finalizare
+    validations:
+      required: true
+  - type: textarea
+    id: descriere
+    attributes:
+      label: Ce trebuie făcut
+      description: Pe scurt, ce funcționalitate și ce cerință din enunț acoperă.
+    validations:
+      required: true
+  - type: textarea
+    id: criterii
+    attributes:
+      label: Criterii de acceptare
+      description: Când considerăm task-ul gata.
+      value: |
+        - [ ] 
+        - [ ] Are teste în `tests/`
+        - [ ] `ruff` și `pytest` trec
+    validations:
+      required: true
+  - type: input
+    id: fisiere
+    attributes:
+      label: Fișiere atinse
+      placeholder: "codingagent/sandbox.py, tests/test_sandbox.py"
+  - type: input
+    id: depinde
+    attributes:
+      label: Depinde de
+      placeholder: "#2"
