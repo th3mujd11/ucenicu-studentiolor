@@ -53,9 +53,7 @@ Review-urile le facem pe rand: A se uita la PR-urile lui B, B la C, C la D, D la
 
 ## Comunicare
 
-- intrebari rapide pe grup
 - ce tine de un task anume scriem pe issue sau pe PR, ca sa ramana acolo
-- o data pe saptamana ne vedem 15 min: ce am facut, ce urmeaza, unde ne-am blocat
 - daca esti blocat de mai mult de o zi, zici pe grup si pui label-ul `blocked`
 
 ## Cum il pornesti
