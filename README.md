@@ -1,4 +1,4 @@
-# CodingAgent
+# Ucenicu Studentilor
 
 Proiectul nostru pentru materie: un agent de programare care ruleaza in terminal. Ii scrii ce vrei sa faca (in limbaj natural), el se uita prin fisierele din folderul pe care i l-ai dat la pornire, propune modificari, ruleaza comenzi si iti arata ce a facut.
 
