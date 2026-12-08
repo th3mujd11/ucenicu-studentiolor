@@ -15,7 +15,7 @@ In spate e un model de limbaj. Il putem rula local cu Ollama sau putem folosi un
 
 ## Cine ce face
 
-- **A (@TODO)** – partea de terminal: pornirea, conversatia, Ctrl+C
+- **A (@anisuka0909)** – partea de terminal: pornirea, conversatia, Ctrl+C
 - **B (@TODO)** – legatura cu modelul (Ollama / API) si bucla principala a agentului
 - **C (@TODO)** – citit/listat/editat fisiere + sa nu iasa din folder
 - **D (@TODO)** – rularea comenzilor, confirmarile, afisarea, testele pe GitHub
