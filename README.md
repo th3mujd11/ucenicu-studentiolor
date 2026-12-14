@@ -22,6 +22,120 @@ In spate e un model de limbaj. Il putem rula local cu Ollama sau putem folosi un
 
 Fiecare are fisierele lui, ca sa nu ne calcam pe picioare. Daca ai nevoie sa schimbi ceva la altcineva, ii zici inainte.
 
+## Structura codului
+
+Doar numele, fara cod. Litera din paranteza e cine se ocupa de fisier.
+
+```
+codingagent/
+├── __init__.py
+├── __main__.py              (A)  intrarea pentru `python -m codingagent <folder>`
+│     main()
+│
+├── config.py                (B)  citeste .env si setarile
+│     class Config
+│       from_env()
+│
+├── repl.py                  (A)  terminalul: citeste cererile, tine conversatia, Ctrl+C
+│     class Repl
+│       run()
+│       read_input()
+│       handle_interrupt()
+│       print_welcome()
+│
+├── session.py               (A)  istoricul conversatiei intre cereri
+│     class Session
+│       add_user_message()
+│       add_assistant_message()
+│       add_tool_result()
+│       get_messages()
+│       rollback_last_turn()      # cand cererea e oprita cu Ctrl+C
+│       clear()
+│
+├── llm.py                   (B)  legatura cu modelul (Ollama / API, compatibil OpenAI)
+│     class LLMClient
+│       chat()
+│       _build_request()
+│       _parse_response()
+│     class FakeLLMClient          # pentru teste, raspunsuri fixe
+│       chat()
+│
+├── agent.py                 (B)  bucla principala: model -> unelte -> model
+│     class Agent
+│       handle_request()
+│       _step()
+│       _dispatch_tool_call()
+│       _check_call_limit()
+│     class CallLimitExceeded(Exception)
+│
+├── tools.py                 (B + C + D)  descrierile uneltelor trimise modelului
+│     TOOL_SCHEMAS
+│     class ToolRegistry
+│       register()
+│       get()
+│       schemas()
+│       execute()
+│
+├── sandbox.py               (C)  sa nu iesim din folderul proiectului (nici prin symlink)
+│     class Sandbox
+│       resolve()
+│       is_inside()
+│       ensure_inside()
+│     class SandboxError(Exception)
+│
+├── files.py                 (C)  unelte pe fisiere
+│     class FileTools
+│       list_files()
+│       read_file()
+│       apply_patch()
+│       _make_diff()
+│     class PatchError(Exception)
+│
+├── commands.py              (D)  rularea comenzilor cu timeout
+│     class CommandRunner
+│       run()
+│     class CommandResult           # stdout, stderr, exit_code, timed_out
+│
+├── approval.py              (D)  intreaba userul inainte de editari / comenzi
+│     class Approver
+│       confirm_patch()
+│       confirm_command()
+│       _ask_yes_no()
+│     class AutoApprover            # pentru teste
+│
+├── display.py               (D)  afisarea in terminal
+│     class Display
+│       show_assistant()
+│       show_tool_call()
+│       show_tool_result()
+│       show_diff()
+│       show_command()
+│       show_error()
+│       show_summary()
+│
+└── summary.py               (D)  rezumatul de la final: ce s-a modificat, ce comenzi au rulat
+      class RunSummary
+        record_edit()
+        record_command()
+        render()
+
+tests/
+├── conftest.py                    # fixture-uri comune (folder temporar, FakeLLMClient)
+├── test_session.py          (A)
+├── test_repl.py             (A)
+├── test_llm.py              (B)
+├── test_agent.py            (B)
+├── test_sandbox.py          (C)
+├── test_files.py            (C)
+├── test_commands.py         (D)
+├── test_approval.py         (D)
+└── test_summary.py          (D)
+
+.github/workflows/ci.yml     (D)  ruleaza ruff + pytest la fiecare PR
+pyproject.toml                    dependinte, `pip install -e ".[dev]"`
+.env.example                      exemplu de configurare
+```
+
 ## Cum ne organizam
 
 Toate taskurile sunt issues pe GitHub, facute cu template-ul de Task. Fiecare issue are un singur om pe el (Assignees) si un milestone:
