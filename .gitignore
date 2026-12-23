@@ -1,0 +1,26 @@
+# Secrete: cheile API stau doar local
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Medii virtuale
+.venv/
+venv/
+
+# Teste / unelte
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
