@@ -6,15 +6,11 @@ from urllib import error, request
 
 class LLMClient:
     """Trimite istoricul conversatiei la model si intoarce raspunsul.
-
-    Vorbeste protocolul OpenAI "chat completions": POST {base_url}/chat/completions
-    Merge la fel cu Ollama si Gemini, doar base_url / api_key / model difera.
     """
 
     def __init__(self, config):
         """Salveaza din config: base_url, api_key, model, timeout.
 
-        Doar din config, fara os.getenv aici.
         """
         base_url = config.base_url
         if base_url.endswith("/chat/completions"):
