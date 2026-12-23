@@ -19,6 +19,8 @@ TOOL_SCHEMAS = []
 #            },
 #        }
 #
+class UnknownToolError(Exception):
+    pass
 
 class ToolRegistry:
     def __init__(self):
