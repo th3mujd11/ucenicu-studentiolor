@@ -16,9 +16,9 @@ In spate e un model de limbaj. Il putem rula local cu Ollama sau putem folosi un
 ## Cine ce face
 
 - **A (@anisuka0909)** – partea de terminal: pornirea, conversatia, Ctrl+C
-- **B (@TODO)** – legatura cu modelul (Ollama / API) si bucla principala a agentului
+- **B (@th3mujd11)** – legatura cu modelul (Ollama / API) si bucla principala a agentului
 - **C (@alersi07)** – citit/listat/editat fisiere + sa nu iasa din folder
-- **D (@TODO)** – rularea comenzilor, confirmarile, afisarea, testele pe GitHub
+- **D (@Ileana)** – rularea comenzilor, confirmarile, afisarea, testele pe GitHub
 
 Fiecare are fisierele lui, ca sa nu ne calcam pe picioare. Daca ai nevoie sa schimbi ceva la altcineva, ii zici inainte.
 
@@ -187,15 +187,26 @@ ollama pull qwen2.5-coder
 ollama serve
 ```
 
+Copiezi `.env.example` in `.env` si alegi providerul cu `PROVIDER`.
+
 In `.env` pui:
 
 ```
-OPENAI_BASE_URL=http://localhost:11434/v1
-OPENAI_API_KEY=ollama
+PROVIDER=ollama
+OLLAMA_BASE_URL=http://localhost:11434/v1
+OLLAMA_API_KEY=ollama
 MODEL=qwen2.5-coder
 ```
 
-**Cu API:** pui in `.env` cheia ta si modelul, fara `OPENAI_BASE_URL`.
+**Cu Gemini (API):** iei o cheie din Google AI Studio si pui in `.env`:
+
+```
+PROVIDER=gemini
+GEMINI_API_KEY=cheia_ta
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+`GEMINI_BASE_URL` are deja valoare implicita, nu trebuie pus. Daca o variabila lipseste se folosesc valorile implicite (Ollama local, `qwen2.5-coder`). Optional: `MAX_CALLS` (implicit 20) si `LLM_TIMEOUT` in secunde (implicit 120).
 
 Apoi:
 
